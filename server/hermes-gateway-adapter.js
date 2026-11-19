@@ -221,6 +221,7 @@ const cronJobs = new Map();
  *   settings: { wipe: boolean, continuity: boolean, model: string, boundaries?: string }
  * }>}
  */
+const { monitorLogs } = require('./monitor');
 const agentRegistry = new Map([
   [AGENT_ID, {
     id: AGENT_ID,
@@ -230,7 +231,24 @@ const agentRegistry = new Map([
     systemPrompt: ORCHESTRATOR_SYSTEM_PROMPT,
     settings: { wipe: false, continuity: true, model: HERMES_MODEL },
   }],
+  ["pm", { id: "pm", name: "PM Agent", workspace: `${HOME}/.hermes/workspace-pm`, role: "Project Manager", systemPrompt: "You are the Project Manager.", settings: { wipe: false, continuity: true, model: HERMES_MODEL } }],
+  ["dev", { id: "dev", name: "Dev Agent", workspace: `${HOME}/.hermes/workspace-dev`, role: "Fullstack Developer", systemPrompt: "You are the Developer.", settings: { wipe: false, continuity: true, model: HERMES_MODEL } }],
+  ["qa", { id: "qa", name: "QA Agent", workspace: `${HOME}/.hermes/workspace-qa`, role: "QA Engineer", systemPrompt: "You are the QA Engineer.", settings: { wipe: false, continuity: true, model: HERMES_MODEL } }],
+  ["reviewer", { id: "reviewer", name: "Reviewer Agent", workspace: `${HOME}/.hermes/workspace-reviewer`, role: "Code Reviewer", systemPrompt: "You are the Reviewer.", settings: { wipe: false, continuity: true, model: HERMES_MODEL } }],
+  ["socmed", { id: "socmed", name: "Socmed Specialist", workspace: `${HOME}/.hermes/workspace-socmed`, role: "Social Media Expert", systemPrompt: "You are the Social Media Specialist.", settings: { wipe: false, continuity: true, model: HERMES_MODEL } }],
+  ["mei-copy-writer", { id: "mei-copy-writer", name: "Mei Copywriter", workspace: `${HOME}/.hermes/workspace-mei`, role: "Content Writer", systemPrompt: "You are the Content Writer.", settings: { wipe: false, continuity: true, model: HERMES_MODEL } }],
+  ["afi", { id: "afi", name: "Afi", workspace: `${HOME}/.hermes/workspace-afi`, role: "Marketing Specialist", systemPrompt: "You are Afi.", settings: { wipe: false, continuity: true, model: HERMES_MODEL } }],
+  ["kai", { id: "kai", name: "Kai", workspace: `${HOME}/.hermes/workspace-kai`, role: "Analyst", systemPrompt: "You are Kai.", settings: { wipe: false, continuity: true, model: HERMES_MODEL } }],
+  ["koi", { id: "koi", name: "Koi", workspace: `${HOME}/.hermes/workspace-koi`, role: "Creative", systemPrompt: "You are Koi.", settings: { wipe: false, continuity: true, model: HERMES_MODEL } }],
+  ["fiona", { id: "fiona", name: "Fiona", workspace: `${HOME}/.hermes/workspace-fiona`, role: "Operations", systemPrompt: "You are Fiona.", settings: { wipe: false, continuity: true, model: HERMES_MODEL } }],
 ]);
+
+monitorLogs((log) => {
+  const match = log.match(/(pm|dev|qa|reviewer|socmed|mei-copy-writer|afi|kai|koi|fiona)/);
+  if (match) {
+    activeSendEventFns.forEach(send => send({ type: "agent.activity", agentId: match[1], activity: "working" }));
+  }
+});
 
 // Set of all active sendEvent functions (one per connected WS client)
 /** @type {Set<(frame: object) => void>} */
@@ -1257,7 +1275,7 @@ function startAdapter() {
     });
   });
 
-  httpServer.listen(ADAPTER_PORT, "127.0.0.1", () => {
+  httpServer.listen(ADAPTER_PORT, "0.0.0.0", () => {
     console.log(`\n[hermes-adapter] ✓ Listening on ws://localhost:${ADAPTER_PORT}`);
     console.log(`[hermes-adapter] ✓ Forwarding to Hermes API at ${HERMES_API_URL}`);
     console.log(`[hermes-adapter] ✓ Model: ${HERMES_MODEL}`);

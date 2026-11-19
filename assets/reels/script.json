@@ -1,0 +1,48 @@
+{
+  "script_content": {
+    "duration": 30,
+    "scenes": [
+      {
+        "scene_description": "Lush coffee farm, sunlight filtering through leaves. Text overlay: 'Why Direct Trade Matters?'",
+        "duration_s": 3
+      },
+      {
+        "scene_description": "Close-up of vibrant green coffee cherries on a branch.",
+        "duration_s": 4
+      },
+      {
+        "scene_description": "Hands (farmer's) sorting high-quality coffee beans.",
+        "duration_s": 5
+      },
+      {
+        "scene_description": "Smiling coffee farmer holding coffee beans.",
+        "duration_s": 5
+      },
+      {
+        "scene_description": "Transition to coffee beans roasting, then a slow pour-over brew with steam.",
+        "duration_s": 5
+      },
+      {
+        "scene_description": "Person enjoying a cup of TerraBrew coffee in a clean, natural setting, looking content.",
+        "duration_s": 5
+      },
+      {
+        "scene_description": "TerraBrew logo with CTA text overlay and hashtags.",
+        "duration_s": 3
+      }
+    ],
+    "voiceovers": [
+      "Ever wonder about your coffee's journey?",
+      "TerraBrew chooses Direct Trade.",
+      "Cutting out the middleman means fair prices, directly to farmers.",
+      "Empowering communities, fostering sustainable practices.",
+      "It's about better beans, a richer taste, and a clearer conscience.",
+      "Sip with purpose. Taste the difference ethics makes.",
+      "Choose TerraBrew. Ethical. Sustainable. Delicious."
+    ],
+    "cta": {
+      "text": "Shop Now & Make a Difference!",
+      "hashtags": "#TerraBrew #DirectTradeCoffee #EthicalSip"
+    }
+  }
+}
